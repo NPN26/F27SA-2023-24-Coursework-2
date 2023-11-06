@@ -6,20 +6,32 @@ public class MainClass
 	//DO NOT CHANGE THE REFERENCE TYPE IN THE LINE BELOW!
 	private static ArrayList<BagItemSuperclass> items = new ArrayList<BagItemSuperclass>();
 	
-	public static void main(String[] args)
-	{
+	public static void main(String[] args){
+		Scanner input = new Scanner(System.in);
 		//STEP 0:
-		//You should setup any required local variables here.
+		int numDraws;
+		int currBustValue;
+		int bustAmount;
 		
 		System.out.println("Welcome to the Mystery Bag Game! Your aim is to draw all the items in the bag without going bust!");
 		System.out.println("[E]asy");
 		System.out.println("[M]edium");
-		System.out.println("[D]ifficult");		
+		System.out.println("[D]ifficult");	
+		
+		String menu = input.next();
 		
 		//STEP 1:
 		//Based on the user input you should respond to difficulty and fill the bag.
 		//You should use the correct GenerateNewBagItem() method to get each random item.
-		
+		if(menu.equalsIgnoreCase("e")){
+			
+		}
+		else if(menu.equalsIgnoreCase("m")){
+			
+		}
+		else if(menu.equalsIgnoreCase("d")){
+			
+		}
 		
 		while(                       )
 		{
