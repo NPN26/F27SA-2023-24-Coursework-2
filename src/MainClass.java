@@ -32,8 +32,11 @@ public class MainClass
 		else if(menu.equalsIgnoreCase("d")){
 			
 		}
+		else {
+			System.out.println("Invalid option selected");
+		}
 		
-		while(                       )
+		//while(                       )
 		{
 			//STEP 2:
 			//You should draw repeatedly here until the player has emptied the bag
