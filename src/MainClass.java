@@ -11,7 +11,7 @@ public class MainClass
 		//STEP 0:
 		int numDraws;
 		int currBustValue;
-		int bustAmount;
+		int bustAmount = 6;
 		
 		System.out.println("Welcome to the Mystery Bag Game! Your aim is to draw all the items in the bag without going bust!");
 		System.out.println("[E]asy");
@@ -36,7 +36,7 @@ public class MainClass
 			System.out.println("Invalid option selected");
 		}
 		
-		//while(                       )
+		while(                       )
 		{
 			//STEP 2:
 			//You should draw repeatedly here until the player has emptied the bag

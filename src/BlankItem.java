@@ -1,12 +1,9 @@
 public class BlankItem extends BagItemSuperclass {
-	BlankItem(){
-		
-	}
-
+	int currBustValue;
 	@Override
 	public int ItemDrawn() {
-		// TODO Auto-generated method stub
-		return 0;
+		System.out.println("Phew! You drew a blank token! Nothing happens...");
+		return currBustValue;
 	}
 
 }
