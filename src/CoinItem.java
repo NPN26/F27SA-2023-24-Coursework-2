@@ -3,6 +3,10 @@ import java.util.Scanner;
 public class CoinItem extends BagItemSuperclass{
 	Scanner input = new Scanner(System.in);
 	int currBustValue;
+	
+	CoinItem(){
+		
+	}
 
 	@Override
 	public int ItemDrawn() {
@@ -10,8 +14,8 @@ public class CoinItem extends BagItemSuperclass{
 		System.out.println("[H]eads\n" + "[T]ails");
 		String coinDraw = input.next();
 		
-		int roll = (int) (Math.random() * 2) + 1;
-		if((coinDraw.equalsIgnoreCase("H") && roll==1) || (coinDraw.equalsIgnoreCase("T") && roll==2)) {
+		double roll = Math.random();
+		if((coinDraw.equalsIgnoreCase("H") && roll>0.5) || (coinDraw.equalsIgnoreCase("T") && roll<0.5)) {
 			System.out.println("Phew! You guessed right! Nothing happens...");
 		}
 		else {
