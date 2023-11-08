@@ -1,14 +1,6 @@
-public abstract class BagItemSuperclass
-{
-	private int numDraws;
-	private String Difficulty;
+public abstract class BagItemSuperclass{
 	
-	BlankItem blankItem = new ItemDrawn();
-	DiceItem diceItem = new ItemDrawn();
-	CoinItem coinItem = new ItemDrawn();
-	BagItemSuperclass()
-	{
-		//need to learn how to add into array
+	BagItemSuperclass(){
 	}
 	
 	public abstract int ItemDrawn();
