@@ -1,72 +1,99 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class MainClass
-{
-	//DO NOT CHANGE THE REFERENCE TYPE IN THE LINE BELOW!
-	private static ArrayList<BagItemSuperclass> items = new ArrayList<BagItemSuperclass>();
-	
-	public static void main(String[] args){
-		Scanner input = new Scanner(System.in);
-		//STEP 0:
-		int numDraws;
-		int currBustValue;
-		int bustAmount = 6;
-		
-		System.out.println("Welcome to the Mystery Bag Game! Your aim is to draw all the items in the bag without going bust!");
-		System.out.println("[E]asy");
-		System.out.println("[M]edium");
-		System.out.println("[D]ifficult");	
-		
-		String menu = input.next();
-		
-		//STEP 1:
-		//Based on the user input you should respond to difficulty and fill the bag.
-		//You should use the correct GenerateNewBagItem() method to get each random item.
-		if(menu.equalsIgnoreCase("e")){
-			
-		}
-		else if(menu.equalsIgnoreCase("m")){
-			
-		}
-		else if(menu.equalsIgnoreCase("d")){
-			
-		}
-		else {
-			System.out.println("Invalid option selected");
-		}
-		
-		while(                       )
-		{
-			//STEP 2:
-			//You should draw repeatedly here until the player has emptied the bag
-			//or until they've gone bust!
-		}
-		
-		//STEP 3:
-		//Tell the players how they've done!
-		
-		//Remember to close any streams!
-	}
-	
-	public static BagItemSuperclass GenerateNewBagItem()
-	{
-		//You should return the correct instantiated object from here.
-	}
-	
-	public static BagItemSuperclass GenerateNewBagItem(double diceChance)
-	{
-		double val = Math.random(); //Returns a double type number greater than or equal to 0.0 and less than 1.0
-		
-		//You need to compare val with the parameter diceChance to decide if you should return a DiceItem object or 
-		//a BlankItem object
-	}
-	
-	/**
-	 * 
-	 * You will require a third overloaded method for Difficulty #3: Difficult 
-	 * 
-	 */
-	
-	//Refer to the coursework specification for more!
+public class MainClass {
+    private static ArrayList<BagItemSuperclass> items = new ArrayList<BagItemSuperclass>();
+
+    public static void main(String[] args) {
+        // STEP 0: Initialize variables
+        int numDraws = 0;
+        int maxDraws = 0;
+        int currBustValue = 0;
+        int bustAmount = 6;
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Welcome to the Mystery Bag Game! Your aim is to draw all the items in the bag without going bust!");
+        System.out.println("[E]asy");
+        System.out.println("[M]edium");
+        System.out.println("[D]ifficult");
+
+        // STEP 1: Difficulty Selection
+        String userInput = input.nextLine();
+        switch (userInput.toUpperCase()) {
+            case "E":
+                fillBagEasy();
+                maxDraws = 5;
+                break;
+            case "M":
+                fillBagMedium();
+                maxDraws = 7;
+                break;
+            case "D":
+                fillBagDifficult();
+                maxDraws = 9;
+                break;
+            default:
+                System.out.println("Invalid Option Selected");
+                return;
+        }
+
+        while (!items.isEmpty() && currBustValue < bustAmount) {
+            // STEP 2: Draw items from the bag
+            BagItemSuperclass drawnItem = items.remove(0);
+            numDraws++;
+            System.out.println("\nTime to Draw! Your are on draw " + numDraws + " out of " + maxDraws);
+            System.out.println("Your current bust value is " + currBustValue + " of " + bustAmount);
+            currBustValue += drawnItem.ItemDrawn();
+            System.out.println("\nType anything to draw");
+            String draw = input.next();
+        }
+
+        // STEP 3: Game Outcome
+        if (currBustValue >= bustAmount) {
+            System.out.println("Game Over! You went bust on draw " + numDraws + " of " + (numDraws + items.size()));
+        } else {
+            System.out.println("Game Over! You drew all the items! Well done!");
+        }
+    }
+
+    public static void fillBagEasy() {
+        for (int i = 0; i < 5; i++) {
+            items.add(new BlankItem());
+        }
+    }
+
+    public static void fillBagMedium() {
+    	for (int i = 0; i < 9; i++) {
+            double val = Math.random();
+            if (val < 0.7) {
+                items.add(new BlankItem());
+            } else  {
+                items.add(new DiceItem());
+            }
+        }
+    }
+
+    public static void fillBagDifficult() {
+        for (int i = 0; i < 9; i++) {
+            double val = Math.random();
+            if (val < 0.4) {
+                items.add(new BlankItem());
+            } else if (val < 0.6) {
+                items.add(new DiceItem());
+            } else {
+                items.add(new CoinItem());
+            }
+        }
+    }
+
+    public static BagItemSuperclass GenerateNewBagItem(double diceChance, double coinChance) {
+        double val = Math.random();
+        if (val < diceChance) {
+            return new DiceItem();
+        } else if (val < diceChance + coinChance) {
+            return new CoinItem();
+        } else {
+            return new BlankItem();
+        }
+    }
 }
