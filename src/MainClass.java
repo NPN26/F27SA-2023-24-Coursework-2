@@ -11,7 +11,8 @@ public class MainClass {
         int currBustValue = 0;
         int bustAmount = 6;
         Scanner input = new Scanner(System.in);
-
+        
+        // Introduction and menu
         System.out.println("Welcome to the Mystery Bag Game! Your aim is to draw all the items in the bag without going bust!");
         System.out.println("[E]asy");
         System.out.println("[M]edium");
@@ -33,19 +34,23 @@ public class MainClass {
         }
         else {
         	System.out.println("invalid option");
+        	System.exit(0);
         }
-
+        // STEP 2: Draw items from the bag
         while (!items.isEmpty() && currBustValue < bustAmount) {
-            // STEP 2: Draw items from the bag
+            // Draw outcome
+            System.out.println("\nTime to Draw! Your are on draw " + numDraws + " out of " + maxDraws);
+            System.out.println("Your current bust value is " + currBustValue + " of " + bustAmount);
+            
+            
             System.out.println("\nType anything to draw");
             String draw = input.next();
             
+            // Drawing an item
             BagItemSuperclass drawnItem = items.remove(0);
             numDraws++;
             currBustValue += drawnItem.ItemDrawn();
             
-            System.out.println("\nTime to Draw! Your are on draw " + numDraws + " out of " + maxDraws);
-            System.out.println("Your current bust value is " + currBustValue + " of " + bustAmount);
         }
 
         // STEP 3: Game Outcome
@@ -55,16 +60,16 @@ public class MainClass {
             System.out.println("Game Over! You drew all the items! Well done!");
         }
     }
-
+    // Easy difficulty
     public static BagItemSuperclass GenerateNewBagItem() {
         for (int i = 0; i < 5; i++) {
         	items.add(new BlankItem());
         }
 		return null;
     }
-
+    // Medium difficulty
     public static BagItemSuperclass GenerateNewBagItem(double diceChance) {
-    	for (int i = 0; i < 9; i++) {
+    	for (int i = 0; i < 7; i++) {
             double val = Math.random();
             if (val < diceChance) {
             	items.add(new DiceItem());
@@ -74,7 +79,7 @@ public class MainClass {
         }
 		return null;
     }
-
+    // Hard difficulty
     public static BagItemSuperclass GenerateNewBagItem(double diceChance, double coinChance) {
         for (int i = 0; i < 9; i++) {
             double val = Math.random();
