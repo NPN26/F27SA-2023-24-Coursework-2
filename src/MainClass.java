@@ -19,33 +19,33 @@ public class MainClass {
 
         // STEP 1: Difficulty Selection
         String userInput = input.nextLine();
-        switch (userInput.toUpperCase()) {
-            case "E":
-                fillBagEasy();
+        if (userInput.equalsIgnoreCase("e")){
+            	GenerateNewBagItem();
                 maxDraws = 5;
-                break;
-            case "M":
-                fillBagMedium();
+        }
+        else if(userInput.equalsIgnoreCase("m")) {
+            	GenerateNewBagItem(0.3);
                 maxDraws = 7;
-                break;
-            case "D":
-                fillBagDifficult();
+        }
+        else if(userInput.equalsIgnoreCase("d")){
+            	 GenerateNewBagItem(0.2, 0.4);
                 maxDraws = 9;
-                break;
-            default:
-                System.out.println("Invalid Option Selected");
-                return;
+        }
+        else {
+        	System.out.println("invalid option");
         }
 
         while (!items.isEmpty() && currBustValue < bustAmount) {
             // STEP 2: Draw items from the bag
-            BagItemSuperclass drawnItem = items.remove(0);
-            numDraws++;
-            System.out.println("\nTime to Draw! Your are on draw " + numDraws + " out of " + maxDraws);
-            System.out.println("Your current bust value is " + currBustValue + " of " + bustAmount);
-            currBustValue += drawnItem.ItemDrawn();
             System.out.println("\nType anything to draw");
             String draw = input.next();
+            
+            BagItemSuperclass drawnItem = items.remove(0);
+            numDraws++;
+            currBustValue += drawnItem.ItemDrawn();
+            
+            System.out.println("\nTime to Draw! Your are on draw " + numDraws + " out of " + maxDraws);
+            System.out.println("Your current bust value is " + currBustValue + " of " + bustAmount);
         }
 
         // STEP 3: Game Outcome
@@ -56,44 +56,36 @@ public class MainClass {
         }
     }
 
-    public static void fillBagEasy() {
+    public static BagItemSuperclass GenerateNewBagItem() {
         for (int i = 0; i < 5; i++) {
-            items.add(new BlankItem());
+        	items.add(new BlankItem());
         }
+		return null;
     }
 
-    public static void fillBagMedium() {
+    public static BagItemSuperclass GenerateNewBagItem(double diceChance) {
     	for (int i = 0; i < 9; i++) {
             double val = Math.random();
-            if (val < 0.7) {
-                items.add(new BlankItem());
+            if (val < diceChance) {
+            	items.add(new DiceItem());
             } else  {
-                items.add(new DiceItem());
+            	items.add(new BlankItem());
             }
         }
-    }
-
-    public static void fillBagDifficult() {
-        for (int i = 0; i < 9; i++) {
-            double val = Math.random();
-            if (val < 0.4) {
-                items.add(new BlankItem());
-            } else if (val < 0.6) {
-                items.add(new DiceItem());
-            } else {
-                items.add(new CoinItem());
-            }
-        }
+		return null;
     }
 
     public static BagItemSuperclass GenerateNewBagItem(double diceChance, double coinChance) {
-        double val = Math.random();
-        if (val < diceChance) {
-            return new DiceItem();
-        } else if (val < diceChance + coinChance) {
-            return new CoinItem();
-        } else {
-            return new BlankItem();
+        for (int i = 0; i < 9; i++) {
+            double val = Math.random();
+            if (val < coinChance) {
+            	items.add(new CoinItem());
+            } else if (val < (diceChance+coinChance)) {
+            	items.add(new DiceItem());
+            } else {
+            	items.add(new BlankItem());
+            }
         }
+		return null;
     }
 }
